@@ -1,0 +1,62 @@
+<link rel="stylesheet" href="/css/Sidebar.css">
+
+<div class="sidebar">
+  <div class="logo">
+    <img src="/images/logo.png" alt="error">
+    <span>Dine<span>/</span>Delight</span>
+  </div>
+
+  <div class="menu">
+    <div class="menuItem">
+
+      <a href="/Dashboard" class="nav-link" id="dashboard">
+        <i class="fa fa-home"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="/Menu_Dishes" class="nav-link" id="menudishes">
+        <i class="fa fa-th-list"></i>
+        <span>Menu Dishes</span>
+      </a>
+
+      <a href="/Orders" class="nav-link" id="orders">
+        <i class="fa fa-codiepie"></i>
+        <span>Orders</span>
+      </a>
+
+      <a href="/QR" class="nav-link" id="qr">
+        <i class="fa fa-qrcode"></i>
+        <span>QR Code</span>
+      </a>
+
+      <a href="/signout" class="nav-link" id="signout">
+        <i class="fa fa-sign-out"></i>
+        <button id="signout-button" style="background: transparent; border: none; cursor:pointer;">Sign Out</button>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<script src="/javascript/index.js"></script>
+
+<script>
+  // sign-out confirmation popup
+  document.getElementById('signout-button').addEventListener('click', function (e) {
+    e.preventDefault();
+    const confirmSignout = confirm('Are you sure you want to sign out?');
+    if (confirmSignout) {
+      window.location.href = '/signout';
+    }
+  });
+</script>
+
+<style>
+  .nav-link.active {
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+    color: #111 !important;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+  }
+</style>

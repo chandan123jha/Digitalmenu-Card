@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dine Delight | Admin Login</title>
+  <link rel="stylesheet" href="/css/Sidebar.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body{margin:0;font-family:"Poppins",sans-serif;background:linear-gradient(135deg,#fff6f6 0%,#f3f7ff 100%);min-height:100vh;display:grid;place-items:center}
+    .card{background:#fff;max-width:380px;width:92%;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.08);padding:24px}
+    h1{margin:0 0 8px 0;font-size:22px}
+    .muted{color:#666;margin-bottom:16px}
+    .in{width:100%;padding:12px;border:1px solid #eee;border-radius:10px;font-family:inherit;margin:8px 0}
+    .btn{width:100%;border:none;padding:12px;border-radius:10px;background:#2fb36c;color:#fff;font-weight:700;cursor:pointer}
+    .err{background:#ffe8e8;color:#b02424;padding:10px;border-radius:10px;margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Admin Login</h1>
+    <div class="muted">Sign in to access the dashboard</div>
+    {{#if error}}<div class="err">{{error}}</div>{{/if}}
+    <form method="post" action="/login">
+      <input class="in" type="text" name="username" placeholder="Username" required />
+      <input class="in" type="password" name="password" placeholder="Password" required />
+      <button class="btn" type="submit">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>

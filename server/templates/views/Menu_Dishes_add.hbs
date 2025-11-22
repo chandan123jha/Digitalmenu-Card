@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dine Delight | {{#if edit}}Edit Item{{else}}Add New Item{{/if}}</title>
+
+  <script src="https://kit.fontawesome.com/ce75bd9e29.js" crossorigin="anonymous"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff3f5, #ffe6f1);
+      margin: 0;
+    }
+
+    main {
+      width: calc(100% - 260px);
+      margin-left: 260px;
+      padding: 40px 50px;
+    }
+
+    .addItemBox {
+      background: #fff;
+      border-radius: 15px;
+      padding: 35px 40px;
+      box-shadow: 0 8px 20px rgba(255, 64, 129, 0.15);
+      max-width: 750px;
+      margin: auto;
+      transition: 0.3s;
+    }
+
+    .addItemBox:hover {
+      transform: translateY(-2px);
+    }
+
+    h2 {
+      color: #ff4081;
+      font-size: 28px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #444;
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #ff4081;
+      outline: none;
+      box-shadow: 0 0 4px rgba(255, 64, 129, 0.3);
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .image-preview {
+      width: 150px;
+      height: 100px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-top: 10px;
+      display: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cancel-button,
+    .submit-button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s ease;
+      width: 48%;
+    }
+
+    .cancel-button {
+      background-color: #f44336;
+      color: #fff;
+    }
+
+    .cancel-button:hover {
+      background-color: #d32f2f;
+      transform: scale(1.03);
+    }
+
+    .submit-button {
+      background: linear-gradient(135deg, #ff4081, #ff7eb3);
+      color: #fff;
+    }
+
+    .submit-button:hover {
+      background: linear-gradient(135deg, #ff5c9b, #ff93c6);
+      transform: scale(1.03);
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #4caf50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-weight: 500;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      animation: fadeInOut 3s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(20px); }
+      15%, 85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(20px); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main">
+    <div class="bigBox">
+      {{>Sidebar}}
+
+      <main>
+        <div class="addItemBox">
+          <h2>{{#if edit}}Edit Menu Item{{else}}Add New Item{{/if}}</h2>
+
+          <form id="itemForm" enctype="multipart/form-data">
+            <input type="hidden" name="id" value="{{id}}">
+
+            <label>Title</label>
+            <input type="text" name="title" value="{{title}}" placeholder="Enter item name" required>
+
+            <label>Menu Description</label>
+            <textarea name="description" rows="3" placeholder="Enter item description">{{description}}</textarea>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price" value="{{price}}" required>
+
+            <label>Item Size</label>
+            <input type="text" name="size" value="{{size}}" placeholder="Half, Full, Large, etc.">
+
+            <label>Category</label>
+            <select name="category">
+              <option value="">Select a Category</option>
+              {{#each categories}}
+              <option value="{{this._id}}" {{#if (eq ../category this._id)}}selected{{/if}}>{{this._id}}</option>
+              {{/each}}
+            </select>
+
+            <label>Image</label>
+            <input type="file" name="image" accept="image/*" onchange="previewImage(event)">
+            <img id="preview" class="image-preview" src="{{image}}" alt="Preview">
+
+            <div class="buttons">
+              <button type="button" class="cancel-button" onclick="cancelNewItemAdd()">Cancel</button>
+              <button type="submit" class="submit-button">{{#if edit}}Update Item{{else}}Submit{{/if}}</button>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <div id="successPopup" class="popup">
+        ✅ {{#if edit}}Item updated{{else}}Item added{{/if}} successfully!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Live image preview
+    function previewImage(event) {
+      const preview = document.getElementById('preview');
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          preview.src = reader.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Cancel button
+    function cancelNewItemAdd() {
+      window.location.href = '/Menu_Dishes';
+    }
+
+    // Add or Update item
+    document.getElementById('itemForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const response = await fetch('/Menu_Dishes_add', { method: 'POST', body: formData });
+
+      if (response.ok) {
+        const popup = document.getElementById('successPopup');
+        popup.style.display = 'block';
+        setTimeout(() => {
+          popup.style.display = 'none';
+          window.location.href = '/Menu_Dishes';
+        }, 2000);
+      } else {
+        alert('Error saving item. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

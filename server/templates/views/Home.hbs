@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Dine_Delight</title>
+    <link rel="stylesheet" href="/css/homepage.css">
+    <script src="https://kit.fontawesome.com/ce75bd9e29.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Inter:wght@400;500;700&family=Lora:wght@700&family=Poppins:wght@300&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="main">
+        <div class="bigBox">
+            {{>Sidebar}}
+            <!-- -------------- Start of main ---------------- -->
+            <main>
+                <h1>Dashboard</h1>
+                <div class="date">
+                    <input type="date" id="date" class="unstyled">
+                    <style>
+                        .unstyled::-webkit-inner-spin-button,
+                        .unstyled::-webkit-calendar-picker-indicator {
+                            display: none;
+                            -webkit-appearance: none;
+                        }
+                    </style>
+                    <script>
+                        document.getElementById('date').valueAsDate = new Date();
+                    </script>
+
+                </div>
+
+                <div class="insights">
+                    <div class="sales">
+                        <div><i class="fa fa-line-chart"></i></div>
+                        <div class="middle">
+                            <div class="left">
+                                <h1>{{stats.todayOrders}}</h1>
+                                <h3>TODAY'S ORDERS</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="items">
+                        <i class="fa fa-clock-o"></i>
+                        <div class="middle">
+                            <div class="left">
+                                <h1>{{stats.pendingOrders}}</h1>
+                                <h3>PENDING ORDERS</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="orders">
+                        <i class="fa fa-spinner"></i>
+                        <div class="middle">
+                            <div class="left">
+                                <h1>{{stats.inProgressOrders}}</h1>
+                                <h3>IN PROGRESS</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="total-orders">
+                        <i class="fa fa-check-circle"></i>
+                        <div class="middle">
+                            <div class="left">
+                                <h1>{{stats.completedOrders}}</h1>
+                                <h3>COMPLETED ORDERS</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-items">
+                        <i class="fa fa-shopping-basket"></i>
+                        <div class="middle">
+                            <div class="left">
+                                <h1>{{stats.totalOrders}}</h1>
+                                <h3>TOTAL ORDERS</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="categories">
+                        <i class="fa fa-cutlery"></i>
+                        <div class="middle">
+                            <div class="left">
+                                <h1>{{stats.menuItemCount}}</h1>
+                                <h3>MENU ITEMS</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="recent-orders">
+                    <h2>Recent Orders</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Table Number</th>
+                                <th>Name</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each orders}}
+                            <tr>
+                                <td>{{tableNumber}}</td>
+                                <td>{{customerName}}</td>
+                                <td>
+                                    {{#each items}}
+                                    {{this.name}} ({{this.quantity}})
+                                    {{#unless @last}}, {{/unless}}
+                                    {{/each}}
+                                </td>
+                                <td>₹{{totalPrice}}</td>
+                                <td><span class="status-{{status}}">{{status}}</span></td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                    <a href="/Orders">Show All</a>
+                </div>
+            </main>
+            <!-- ------------ End of Main --------------- -->
+            <div class="right-side">
+                <!-- {{>right_top}} -->
+                <div class="right">
+                    <div class="top">
+                        <div class="profile">
+                            <div class="info">
+                                <p>Hey, <b>Dine_Delight</b></p>
+                                <small class="text-muted">Admin</small>
+                            </div>
+                            <div class="profile-photo">
+                                <img src="/images/Admin_image.png" alt="error">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="recent-updates">
+                    <h2>Recent Updates</h2>
+                    <div class="updates">
+                        <div class="update">
+                            <div class="profile-photo">
+                                <img src="/images/boy.png" alt="error">
+                            </div>
+                            <div class="message">
+                                <p><b>Mike Tyson</b> giving his order of Myonese Pizza</p>
+                                <div class="text-muted">2 Minutes ago</div>
+                            </div>
+                        </div>
+
+                        <div class="update">
+                            <div class="profile-photo">
+                                <img src="/images/boy.png" alt="error">
+                            </div>
+                            <div class="message">
+                                <p><b>Rishi Sharma</b> receiving his order of Berbecubs Pizza</p>
+                                <div class="text-muted">8 Minutes ago</div>
+                            </div>
+                        </div>
+
+                        <div class="update">
+                            <div class="profile-photo">
+                                <img src="/images/boy.png" alt="error">
+                            </div>
+                            <div class="message">
+                                <p><b>Kruti</b> receiving his order of Sandwitch</p>
+                                <div class="text-muted">15 Minutes ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="recent-updates">
+                    <h2>Restaurant Info</h2>
+                    <div class="restaurant-info">
+                        <div class="info-card">
+                            <h3>Dine Delight Restaurant</h3>
+                            <p><i class="fa fa-map-marker"></i> 123 Food Street, City</p>
+                            <p><i class="fa fa-phone"></i> +91 9876543210</p>
+                            <p><i class="fa fa-clock-o"></i> Open: 10 AM - 11 PM</p>
+                            <p><i class="fa fa-users"></i> Tables: 5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </script>
+
+    <script src="/javascript/index.js"></script>
+    <script>
+  // 🔄 Auto-refresh dashboard every 10 seconds
+  setInterval(() => {
+    fetch("/Dashboard", { headers: { "x-refresh": "1" } })
+      .then(() => {
+        location.reload();
+      });
+  }, 10000); // 10 seconds
+</script>
+
+</body>
+
+</html>
