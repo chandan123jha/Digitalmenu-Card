@@ -135,21 +135,11 @@ This image shows the Cart after an item has been added. Customers can view their
 
 This final image demonstrates the Order Confirmation Page, where customers can review and confirm their order before submitting it for processing.
 
-## Team 👥
+## 👥
 
-- **Saurabh Vaidya** (Me)
-- **Sanskruti Rathi**
-- **Palak Yede Yede**
+- **Chandan Jha** 
 
 ---
-
-## My Contribution🏆
-
-- Designed the database schema for efficient data storage and retrieval.
-- Developed robust backend APIs for order management, authentication, and menu updates.
-- Integrated frontend and backend components, ensuring smooth data flow and user interactions.
-- Implemented dynamic QR code generation tailored to each restaurant and table.
-- Proactively fixed bugs and enhanced user experience for reliability and satisfaction.
 
 ## Badges
 [![Open in Visual Studio Code](https://img.shields.io/badge/Open%20in-VSCode-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)](https://open.vscode.dev/saurabh7071/Blockchain-Based-Fund-Management-System-For-Indian-Temples)
